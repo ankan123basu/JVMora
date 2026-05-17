@@ -4,6 +4,8 @@
 
 > **A 3D immersive, self-monitoring Java runtime analytics engine.**  
 > The JVM watches itself — and it looks unlike anything an interviewer has ever seen.
+<img width="1445" height="846" alt="image" src="https://github.com/user-attachments/assets/452fe149-4120-4940-9e4b-eed2008a8233" />
+
 
 ---
 
