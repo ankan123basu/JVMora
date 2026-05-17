@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JVMora — A 3D immersive, self-monitoring Java runtime analytics engine. Your JVM has an aura.">
+    <title>JVMora — Java Virtual Machine · Observatory · Aura</title>
+    <link rel="stylesheet" href="css/main.css">
+    <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <canvas id="code-rain-canvas" aria-hidden="true"></canvas>
+    <div id="canvas-container" aria-hidden="true"></div>
+
+    <!-- 0xCAFEBABE watermark -->
+    <div class="cafebabe-float" aria-hidden="true">0xCAFEBABE</div>
+
+    <nav class="nav-bar" id="navBar">
+        <div class="nav-bar__logo">JVMORA</div>
+        <ul class="nav-bar__links">
+            <li><a class="nav-bar__link" href="#scenes">Scenes</a></li>
+            <li><a class="nav-bar__link" href="#tech">Stack</a></li>
+            <li><a class="nav-bar__link" href="#concepts">Concepts</a></li>
+        </ul>
+    </nav>
+
+    <div class="ws-hud disconnected" id="wsHud">
+        <div class="ws-hud__header">
+            <div class="ws-hud__dot" id="wsDot"></div>
+            <span>Observatory Link</span>
+        </div>
+        <div class="ws-hud__metrics">
+            <div class="ws-hud__metric">
+                <span class="ws-hud__metric-label">Heap</span>
+                <span class="ws-hud__metric-value" id="metricHeap">—</span>
+            </div>
+            <div class="ws-hud__metric">
+                <span class="ws-hud__metric-label">Threads</span>
+                <span class="ws-hud__metric-value" id="metricThreads">—</span>
+            </div>
+            <div class="ws-hud__metric">
+                <span class="ws-hud__metric-label">Heap %</span>
+                <span class="ws-hud__metric-value" id="metricHeapPct">—</span>
+            </div>
+            <div class="ws-hud__metric">
+                <span class="ws-hud__metric-label">Uptime</span>
+                <span class="ws-hud__metric-value" id="metricUptime">—</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-overlay">
+        <!-- ═══ HERO ═══ -->
+        <section class="hero" id="hero">
+            <div class="hero__badge" id="heroBadge">
+                <span>Self-Monitoring Runtime Engine</span>
+            </div>
+            <h1 class="hero__title" id="heroTitle">JVMORA</h1>
+            <div class="hero__tagline" id="heroTagline">Java Virtual Machine · Observatory · Aura</div>
+            <p class="hero__subtitle" id="heroSubtitle">
+                Your JVM has an aura — and you built the tool to see it.<br>
+                <em>7 immersive 3D scenes</em> powered by real JMX metrics.
+            </p>
+            <div class="hero__stats" id="heroStats">
+                <div class="hero__stat">
+                    <div class="hero__stat-value">0</div>
+                    <div class="hero__stat-label">External Installs</div>
+                </div>
+                <div class="hero__stat">
+                    <div class="hero__stat-value">6</div>
+                    <div class="hero__stat-label">Java Modules</div>
+                </div>
+                <div class="hero__stat">
+                    <div class="hero__stat-value">7</div>
+                    <div class="hero__stat-label">3D Scenes</div>
+                </div>
+                <div class="hero__stat">
+                    <div class="hero__stat-value">24+</div>
+                    <div class="hero__stat-label">Java Concepts</div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-indicator__mouse"><div class="scroll-indicator__wheel"></div></div>
+                <span class="scroll-indicator__text">Scroll to explore</span>
+            </div>
+        </section>
+
+        <!-- ═══ SCENES ═══ -->
+        <section class="scenes-section" id="scenes">
+            <div class="scenes-header">
+                <div class="section-label">The 7 Immersive 3D Scenes</div>
+                <h2 class="section-title">ENTER THE OBSERVATORY</h2>
+                <p class="section-description">Each scene visualizes a core JVM concept as a living 3D environment. Real data. Real metrics. Unreal experience.</p>
+            </div>
+            <div class="scenes-grid" id="scenesGrid">
+                <div class="scene-card" data-scene="01">
+                    <div class="scene-card__icon">☕</div>
+                    <div class="scene-card__number">Scene 01</div>
+                    <h3 class="scene-card__title">HEAP UNIVERSE</h3>
+                    <p class="scene-card__description">3D floating spheres = Java objects. Size = memory. Color = generation (eden/survivor/old). Watch GC sweep them away live.</p>
+                    <div class="scene-card__tags"><span class="scene-card__tag">3D parallax</span><span class="scene-card__tag">mouse orbit</span><span class="scene-card__tag">particle explosion</span></div>
+                </div>
+                <div class="scene-card" data-scene="02">
+                    <div class="scene-card__icon">⚡</div>
+                    <div class="scene-card__number">Scene 02</div>
+                    <h3 class="scene-card__title">THREAD GALAXY</h3>
+                    <p class="scene-card__description">Each thread = a 3D cylinder orbiting a core. Color = state (RUNNABLE/WAITING/BLOCKED). Virtual threads form a dense nebula.</p>
+                    <div class="scene-card__tags"><span class="scene-card__tag">3D orbit</span><span class="scene-card__tag">scroll stacking</span><span class="scene-card__tag">state glow</span></div>
+                </div>
+                <div class="scene-card" data-scene="03">
+                    <div class="scene-card__icon">🔒</div>
+                    <div class="scene-card__number">Scene 03</div>
+                    <h3 class="scene-card__title">LOCK ARENA</h3>
+                    <p class="scene-card__description">4 lock types as 3D pillars side by side. Height = throughput from JMH. Watch them race in real time as benchmark runs.</p>
+                    <div class="scene-card__tags"><span class="scene-card__tag">3D bar race</span><span class="scene-card__tag">mouse parallax</span><span class="scene-card__tag">live JMH</span></div>
+                </div>
+                <div class="scene-card" data-scene="04">
+                    <div class="scene-card__icon">🌊</div>
+                    <div class="scene-card__number">Scene 04</div>
+                    <h3 class="scene-card__title">STREAM RIVER</h3>
+                    <p class="scene-card__description">Java stream pipeline as a 3D flowing river. filter() narrows, map() transforms color, collect() pools at end.</p>
+                    <div class="scene-card__tags"><span class="scene-card__tag">TubeGeometry</span><span class="scene-card__tag">particle flow</span><span class="scene-card__tag">scroll reveal</span></div>
+                </div>
+                <div class="scene-card" data-scene="05">
+                    <div class="scene-card__icon">⛈️</div>
+                    <div class="scene-card__number">Scene 05</div>
+                    <h3 class="scene-card__title">GC STORM</h3>
+                    <p class="scene-card__description">Real GC pause data as a 3D storm. Each pause = a lightning bolt. ZGC vs G1 side by side storms.</p>
+                    <div class="scene-card__tags"><span class="scene-card__tag">instanced mesh</span><span class="scene-card__tag">shockwave</span><span class="scene-card__tag">JFR data</span></div>
+                </div>
+                <div class="scene-card" data-scene="06">
+                    <div class="scene-card__icon">✨</div>
+                    <div class="scene-card__number">Scene 06</div>
+                    <h3 class="scene-card__title">OOP CONSTELLATION</h3>
+                    <p class="scene-card__description">Class hierarchy as a 3D star map. Interfaces = dim, abstract = medium, concrete = bright. Inheritance as light beams.</p>
+                    <div class="scene-card__tags"><span class="scene-card__tag">star field</span><span class="scene-card__tag">mouse drag</span><span class="scene-card__tag">connections</span></div>
+                </div>
+                <div class="scene-card" data-scene="07">
+                    <div class="scene-card__icon">📦</div>
+                    <div class="scene-card__number">Scene 07</div>
+                    <h3 class="scene-card__title">MEMORY LAYERS</h3>
+                    <p class="scene-card__description">JVM memory zones as 3D stacked planes. Stack, heap, metaspace, off-heap — glowing slabs you scroll through.</p>
+                    <div class="scene-card__tags"><span class="scene-card__tag">3D stacking</span><span class="scene-card__tag">parallax</span><span class="scene-card__tag">live sizing</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ TECH STACK ═══ -->
+        <section class="tech-section" id="tech">
+            <div class="tech-header">
+                <div class="section-label">Complete Tech Stack — Nothing to Install</div>
+                <h2 class="section-title">BUILT DIFFERENT</h2>
+                <p class="section-description">Pure Java backend. Three.js 3D frontend. WebSocket bridge. Zero external dependencies.</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-column"><div class="tech-column__title">BACKEND — PURE JAVA 26</div><div class="tech-column__subtitle">java -jar to run everything</div><div class="tech-item">Java 26 + Maven</div><div class="tech-item">Embedded Jetty 12</div><div class="tech-item">WebSocket (live data push)</div><div class="tech-item">H2 embedded database</div><div class="tech-item">JMX + ManagementFactory</div><div class="tech-item">Java Flight Recorder</div><div class="tech-item">Java agent (-javaagent)</div><div class="tech-item">JMH benchmarks · jcstress</div></div>
+                <div class="tech-column"><div class="tech-column__title">FRONTEND — 3D IMMERSIVE</div><div class="tech-column__subtitle">Served by Jetty · zero build pipeline</div><div class="tech-item">Three.js (3D via CDN)</div><div class="tech-item">GSAP (scroll + animation)</div><div class="tech-item">Vanilla JS (no framework)</div><div class="tech-item">CSS scroll-driven animations</div><div class="tech-item">WebSocket client</div><div class="tech-item">CSS perspective + transforms</div><div class="tech-item">Single HTML file per scene</div></div>
+                <div class="tech-column"><div class="tech-column__title">3D EFFECTS LIBRARY</div><div class="tech-column__subtitle">WebGL renderer · 60fps target</div><div class="tech-item">OrbitControls (mouse drag)</div><div class="tech-item">InstancedMesh (10k+ objects)</div><div class="tech-item">TubeGeometry (stream river)</div><div class="tech-item">LatheGeometry (coffee cup)</div><div class="tech-item">CSS transform3d (parallax)</div><div class="tech-item">Intersection Observer</div><div class="tech-item">requestAnimationFrame</div></div>
+                <div class="tech-column"><div class="tech-column__title">DEV TOOLS — ALL IN JDK</div><div class="tech-column__subtitle">No Docker · no containers</div><div class="tech-item">VisualVM (heap profiling)</div><div class="tech-item">JConsole (JMX live view)</div><div class="tech-item">jstack (thread dumps)</div><div class="tech-item">jfr (flight recordings)</div><div class="tech-item">jcmd (runtime commands)</div><div class="tech-item">-Xlog:gc* (GC logging)</div><div class="tech-item">-XX:StartFlightRecording</div></div>
+            </div>
+        </section>
+
+        <!-- ═══ CONCEPTS ═══ -->
+        <section class="concepts-section" id="concepts">
+            <div class="concepts-header">
+                <div class="section-label">Java 26 Concepts Covered</div>
+                <h2 class="section-title">24+ DEEP DIVES</h2>
+                <p class="section-description">Every concept is demonstrated with real code, real metrics, and a 3D visualization.</p>
+            </div>
+            <div class="concepts-grid" id="conceptsGrid">
+                <span class="concept-pill">Virtual threads</span><span class="concept-pill">StructuredTaskScope</span><span class="concept-pill">LazyConstant</span><span class="concept-pill">WeakReference</span><span class="concept-pill">off-heap ByteBuffer</span><span class="concept-pill">MappedByteBuffer</span><span class="concept-pill">Cleaner API</span><span class="concept-pill">ReentrantLock</span><span class="concept-pill">StampedLock</span><span class="concept-pill">ReadWriteLock</span><span class="concept-pill">AtomicReference</span><span class="concept-pill">Custom Collector</span><span class="concept-pill">Collectors.teeing</span><span class="concept-pill">parallel streams</span><span class="concept-pill">JMX probes</span><span class="concept-pill">Java agent</span><span class="concept-pill">GC log tail</span><span class="concept-pill">JMH benchmarks</span><span class="concept-pill">jcstress</span><span class="concept-pill">Sealed classes</span><span class="concept-pill">Records</span><span class="concept-pill">Pattern matching</span><span class="concept-pill">ForkJoinPool</span><span class="concept-pill">ZGC vs G1</span>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p class="footer__text"><span>JVMora</span> — Java Virtual Machine · Observatory · Aura — The JVM watches itself.</p>
+        </footer>
+    </div>
+
+    <script type="module" src="js/landing.js"></script>
+</body>
+</html>
